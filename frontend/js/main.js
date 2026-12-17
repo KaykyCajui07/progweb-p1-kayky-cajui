@@ -60,7 +60,8 @@ function cancelarEdicaoCliente() {
 }
 
 async function removerCliente(id) {
-  if (!confirm(`Remover o cliente #${id}?`)) return;
+  const cliente = clientes.get().clientes.find((c) => c.id === id);
+  if (!confirm(`Remover o cliente "${cliente?.nome ?? `#${id}`}"?`)) return;
   aviso.limpar();
   try {
     await clienteService.remover(id);
@@ -130,7 +131,8 @@ function cancelarEdicaoVeiculo() {
 }
 
 async function removerVeiculo(id) {
-  if (!confirm(`Remover o veículo #${id}?`)) return;
+  const veiculo = veiculos.get().veiculos.find((v) => v.id === id);
+  if (!confirm(`Remover o veículo ${veiculo?.placa ?? `#${id}`}?`)) return;
   aviso.limpar();
   try {
     await veiculoService.remover(id);
@@ -204,7 +206,13 @@ async function registrarLocacao(dados) {
 }
 
 async function devolverLocacao(id) {
-  if (!confirm(`Registrar a devolução da locação #${id}?`)) return;
+  const locacao = locacoes.get().locacoes.find((l) => l.id === id);
+  const cliente = clientes.get().clientes.find((c) => c.id === locacao?.clienteId);
+  const veiculo = veiculos.get().veiculos.find((v) => v.id === locacao?.veiculoId);
+  const quem = cliente && veiculo
+    ? `do veículo ${veiculo.placa}, alugado por ${cliente.nome}`
+    : `da locação #${id}`;
+  if (!confirm(`Registrar a devolução ${quem}?`)) return;
   aviso.limpar();
   try {
     await locacaoService.devolver(id);
