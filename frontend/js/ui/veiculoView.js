@@ -22,10 +22,13 @@ function celula(texto, classe = '') {
   return td;
 }
 
-function botao(texto, acao, id, classe) {
+// "rotulo" é o nome completo lido pelo leitor de tela (ex.: "Editar cliente Ana Silva").
+// Começa com o texto visível do botão, como pede a WCAG.
+function botao(texto, acao, id, classe, rotulo) {
   const b = document.createElement('button');
   b.type = 'button';
   b.textContent = texto;
+  b.setAttribute('aria-label', rotulo);
   b.className = `btn btn-sm ${classe}`;
   b.dataset.acao = acao; // vira data-acao="editar" no HTML
   b.dataset.id = id;
@@ -48,8 +51,8 @@ function linha(veiculo, editandoId) {
 
   const acoes = celula('', 'text-end text-nowrap');
   acoes.append(
-    botao('Editar', 'editar', veiculo.id, 'btn-outline-primary me-1'),
-    botao('Remover', 'remover', veiculo.id, 'btn-outline-danger'),
+    botao('Editar', 'editar', veiculo.id, 'btn-outline-primary me-1', `Editar veículo ${veiculo.placa}`),
+    botao('Remover', 'remover', veiculo.id, 'btn-outline-danger', `Remover veículo ${veiculo.placa}`),
   );
 
   tr.append(
